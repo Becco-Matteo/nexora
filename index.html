@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora — AI Study Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb--violet"></div>
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--gold"></div>
+    <div class="gradient-mesh"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <header class="topbar glass" id="topbar">
+    <a href="#" class="topbar-brand" id="brandLink" aria-label="Nexora home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Nexora</span>
+    </a>
+
+    <nav class="topbar-nav" aria-label="Main navigation">
+      <button type="button" class="topnav-link topnav-link--active" data-view="workspace">
+        Workspace
+      </button>
+      <button type="button" class="topnav-link" data-view="results" data-tab="summary">
+        Summary
+      </button>
+      <button type="button" class="topnav-link" data-view="results" data-tab="quiz">
+        Quiz
+      </button>
+      <button type="button" class="topnav-link" data-view="results" data-tab="flashcards">
+        Flashcards
+      </button>
+    </nav>
+
+    <div class="topbar-end">
+      <div class="topbar-status glass-subtle" id="headerBadge">
+        <span class="pulse-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="headerStatus">Ready</span>
+      </div>
+      <button type="button" class="topbar-menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main class="main">
+      <header class="page-hero">
+        <p class="eyebrow">AI Study Tool</p>
+        <h1 class="page-title">Turn notes into <span class="text-gradient">mastery</span></h1>
+        <p class="page-lead">Paste your notes, generate a study pack, and review with focused tabs.</p>
+      </header>
+
+      <section id="workspace" class="panel glass">
+        <div class="panel-head panel-head--row">
+          <div>
+            <h2 class="panel-title">Workspace</h2>
+            <p class="panel-desc">Paste your notes, then generate your study pack.</p>
+          </div>
+          <span class="char-count" id="charCount">0 characters · 0 words</span>
+        </div>
+
+        <div class="input-shell glass-subtle">
+          <textarea
+            id="notesInput"
+            class="notes-input"
+            placeholder="Paste your notes here..."
+            spellcheck="true"
+          ></textarea>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" id="generateBtn" class="btn btn-primary">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">Generate Summary</span>
+          </button>
+          <button type="button" id="clearInputBtn" class="btn btn-ghost" title="Clear notes only">
+            Clear
+          </button>
+          <button type="button" id="resetBtn" class="btn btn-ghost btn-ghost--danger" title="Clear notes and all results">
+            Reset
+          </button>
+        </div>
+
+        <div id="output" class="output-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="results" class="panel glass results-panel" aria-label="Generated study materials">
+        <div class="panel-head panel-head--row">
+          <div>
+            <h2 class="panel-title">Study pack</h2>
+            <p class="panel-desc" id="resultsSubtitle">Generate notes to unlock your materials.</p>
+          </div>
+        </div>
+
+        <div class="tab-bar-wrap">
+          <div class="tab-bar" role="tablist" aria-label="Result sections">
+            <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+            <button type="button" class="tab tab--active" role="tab" id="tab-summary" aria-selected="true" aria-controls="summaryContent" data-tab="summary">
+              <span class="tab-icon" aria-hidden="true">◈</span>
+              Summary
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="quizContent" data-tab="quiz">
+              <span class="tab-icon" aria-hidden="true">?</span>
+              Quiz
+              <span class="tab-badge" id="quizBadge" hidden>3</span>
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-flashcards" aria-selected="false" aria-controls="flashcardsContent" data-tab="flashcards">
+              <span class="tab-icon" aria-hidden="true">▣</span>
+              Flashcards
+              <span class="tab-badge" id="flashcardsBadge" hidden>2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-panels">
+          <div
+            id="summaryContent"
+            class="tab-panel tab-panel--active"
+            role="tabpanel"
+            aria-labelledby="tab-summary"
+            data-tab-panel="summary"
+          >
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">◈</div>
+              <p>Your AI summary will appear here after generation.</p>
+            </div>
+          </div>
+
+          <div
+            id="quizContent"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-quiz"
+            data-tab-panel="quiz"
+            hidden aria-hidden="true"
+          >
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">?</div>
+              <p>Quiz questions will appear here after generation.</p>
+            </div>
+          </div>
+
+          <div
+            id="flashcardsContent"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-flashcards"
+            data-tab-panel="flashcards"
+            hidden aria-hidden="true"
+          >
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">▣</div>
+              <p>Flashcards will appear here after generation.</p>
+            </div>
+          </div>
+
+          <div id="loadingOverlay" class="loading-overlay" hidden aria-live="polite" aria-busy="true">
+            <div class="loader">
+              <div class="loader-ring" aria-hidden="true"></div>
+              <div class="loader-core" aria-hidden="true"></div>
+            </div>
+            <p class="loader-text">Analyzing your notes…</p>
+            <p class="loader-sub">Building summary, quiz & flashcards</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="study-engine.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
